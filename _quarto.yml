@@ -12,6 +12,8 @@ website:
         text: home
       - href: about.qmd
         text: about
+      - href: https://pimastats.github.io/book
+        text: book
 
 format:
   html:
