@@ -9,7 +9,7 @@ website:
       - href: index.qmd
         text: home
       - href: https://pimastats.github.io/book
-        text: book 📚
+        text: book
         target: _blank
       - href: pima/index.qmd #https://github.com/livioivil/pima
         text: pima
@@ -24,4 +24,3 @@ website:
 format:
   html:
     css: styles.css
-
