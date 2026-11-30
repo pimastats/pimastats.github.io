@@ -4,6 +4,7 @@ project:
   pre-render:
     - quarto-scripts/get-refs.py
     - quarto-scripts/get-repos.py
+    - quarto-scripts/get-people.py
 
 website:
   title: "pimastats"

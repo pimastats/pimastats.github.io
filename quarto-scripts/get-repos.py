@@ -16,57 +16,19 @@ from GITHUB_TOKEN / GITHUB_PAT, otherwise from `gh auth token` if available.
 """
 
 import argparse
-import json
-import os
 import re
-import subprocess
 import sys
 import urllib.request
 from pathlib import Path
 
 import yaml
 
+from github_api import GitHub, get_token
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_IN = ROOT / "files" / "repos.yml"
 DEFAULT_OUT = ROOT / "files" / "repos-listing.yml"
-API = "https://api.github.com"
 MAX_DESCRIPTION = 300
-
-
-def get_token():
-    for var in ("GITHUB_TOKEN", "GITHUB_PAT"):
-        if os.environ.get(var):
-            return os.environ[var]
-    try:
-        out = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=10)
-        return out.stdout.strip() or None
-    except (OSError, subprocess.SubprocessError):
-        return None
-
-
-class GitHub:
-    def __init__(self, token):
-        self.headers = {"Accept": "application/vnd.github+json", "User-Agent": "quarto-get-repos"}
-        if token:
-            self.headers["Authorization"] = f"Bearer {token}"
-        self._users = {}
-
-    def get(self, path, raw=False):
-        headers = dict(self.headers)
-        if raw:
-            headers["Accept"] = "application/vnd.github.raw"
-        req = urllib.request.Request(API + path, headers=headers)
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            body = resp.read().decode("utf-8")
-        return body if raw else json.loads(body)
-
-    def user_name(self, login):
-        if login not in self._users:
-            try:
-                self._users[login] = self.get(f"/users/{login}").get("name") or login
-            except Exception:
-                self._users[login] = login
-        return self._users[login]
 
 
 def readme_summary(text):
@@ -100,7 +62,7 @@ def readme_summary(text):
 def social_preview(html_url, full_name):
     """GitHub social preview card of the repo (custom one if uploaded in Settings)."""
     try:
-        req = urllib.request.Request(html_url, headers={"User-Agent": "quarto-get-repos"})
+        req = urllib.request.Request(html_url, headers={"User-Agent": "pimastats-site"})
         with urllib.request.urlopen(req, timeout=30) as resp:
             page = resp.read().decode("utf-8", errors="replace")
         m = re.search(r'<meta property="og:image" content="([^"]+)"', page)
@@ -147,7 +109,7 @@ def main():
     args = parser.parse_args()
 
     entries = yaml.safe_load(args.input.read_text(encoding="utf-8")) or []
-    gh = GitHub(get_token())
+    gh = GitHub(get_token("GITHUB_TOKEN", "GITHUB_PAT"))
 
     items = []
     for entry in entries:

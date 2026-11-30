@@ -22,28 +22,31 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  # same Quarto version used locally
+  QUARTO_VERSION: "1.11.9"
+
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
-      # same Quarto version used locally
-      - uses: quarto-dev/quarto-actions/setup@v2
+      # Quarto: downloaded once per version, then restored from the cache
+      - id: cache-quarto
+        uses: actions/cache@v6
         with:
-          version: "1.11.9"
-
-      # R + packages for people.qmd: binaries from Posit Package Manager,
-      # library cached between runs (key: R version + resolved package versions)
-      - uses: r-lib/actions/setup-r@v2
-        with:
-          use-public-rspm: true
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          packages: |
-            any::gh
-            any::knitr
-            any::rmarkdown
+          path: ~/quarto
+          key: quarto-${{ env.QUARTO_VERSION }}-${{ runner.os }}-${{ runner.arch }}
+      - if: steps.cache-quarto.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/quarto
+          curl -fsSL "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.tar.gz" \
+            | tar -xz -C ~/quarto --strip-components=1
+      - run: echo "$HOME/quarto/bin" >> "$GITHUB_PATH"
 
       # Python for the pre-render scripts (pip cache keyed on requirements.txt)
       - uses: actions/setup-python@v7
@@ -58,19 +61,12 @@ jobs:
         env:
           # get-repos.py: built-in token is enough for public repos
           GITHUB_TOKEN: ${{ github.token }}
-          # people.qmd: org memberships are private, needs read access to org members
-          GITHUB_PAT: ${{ secrets.ORG_MEMBERS_TOKEN }}
+          # get-people.py: org memberships are private, needs read access to org members
+          ORG_MEMBERS_TOKEN: ${{ secrets.ORG_MEMBERS_TOKEN }}
 
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
