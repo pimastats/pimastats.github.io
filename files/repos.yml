@@ -1,0 +1,18 @@
+# Repositories shown on the "software" page (software.qmd).
+#
+# Each entry needs only `repo` (owner/name of a public GitHub repo).
+# Everything else is fetched from GitHub by quarto-scripts/get-repos.py
+# at render time, but can be overridden here:
+#
+#   - repo: owner/name
+#     title: "Custom title"            # default: repo name
+#     description: "Custom text"       # default: GitHub description, else first paragraph of the README
+#     authors: ["Name Surname", ...]   # default: repo owner (GitHub name)
+#     url: https://...                 # default: GitHub URL of the repo
+#     image: path/or/url.png           # default: GitHub social preview card
+
+- repo: livioivil/flipscores
+- repo: angeella/remmm
+- repo: angeella/PIMAX
+- repo: annavesely/sumSome
+- repo: filippogambarota/flipmeta

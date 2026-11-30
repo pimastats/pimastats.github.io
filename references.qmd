@@ -1,0 +1,13 @@
+---
+title: Multiverse References
+bibliography: files/references.bib
+nocite: |
+  @*
+---
+
+Useful papers about Multiverse analysis from exploratory and inferential perspectives.
+
+## References
+
+::: {#refs}
+:::

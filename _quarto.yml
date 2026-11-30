@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  pre-render:
+    - quarto-scripts/get-refs.py
+    - quarto-scripts/get-repos.py
 
 website:
   title: "pimastats"
@@ -15,6 +18,10 @@ website:
         text: pima
       - href: people.qmd
         text: people
+      - href: references.qmd
+        text: useful papers
+      - href: software.qmd
+        text: software
     right:
       - icon: github
         href: https://github.com/pimastats

@@ -1,0 +1,76 @@
+name: Render and publish
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "LICENSE*"
+      - ".gitignore"
+  workflow_dispatch:
+  schedule:
+    # every Monday: refresh people, useful papers (Zotero) and software (GitHub)
+    - cron: "0 5 * * 1"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# a new push cancels the build still running for an older one
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # same Quarto version used locally
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.11.9"
+
+      # R + packages for people.qmd: binaries from Posit Package Manager,
+      # library cached between runs (key: R version + resolved package versions)
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::gh
+            any::knitr
+            any::rmarkdown
+
+      # Python for the pre-render scripts (pip cache keyed on requirements.txt)
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+
+      - name: Render
+        run: quarto render
+        env:
+          # get-repos.py: built-in token is enough for public repos
+          GITHUB_TOKEN: ${{ github.token }}
+          # people.qmd: org memberships are private, needs read access to org members
+          GITHUB_PAT: ${{ secrets.ORG_MEMBERS_TOKEN }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

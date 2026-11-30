@@ -1,0 +1,16 @@
+---
+title: Software
+listing:
+  id: repos
+  contents: files/repos-listing.yml
+  type: default
+  sort: false
+  fields: [image, title, author, description]
+  categories: false
+  image-height: 120px
+---
+
+Software and resources related to multiverse analysis and the `pima` world.
+
+::: {#repos}
+:::
