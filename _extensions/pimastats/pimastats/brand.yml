@@ -1,0 +1,80 @@
+# pimastats brand
+# Post-selection Inference in Multiverse Analysis (PIMA)
+# Palette coordinated with the flipscores R package logo.
+
+meta:
+  name: pimastats
+  link:
+    home: https://pimastats.github.io
+    github: https://github.com/pimastats
+
+color:
+  palette:
+    pima-red: "#9B0020"
+    pima-red-light: "#EC5D71"
+    pima-rose: "#CB7A84"
+    pima-blush: "#E0AEB4"
+    ink: "#2B2226"
+    paper: "#FAF8F6"
+    night: "#1E1518"
+    snow: "#F2E8EA"
+  foreground:
+    light: ink
+    dark: snow
+  background:
+    light: paper
+    dark: night
+  primary:
+    light: pima-red
+    dark: pima-red-light
+
+logo:
+  images:
+    mark:
+      path: logos/pimastats-mark.svg
+      alt: "pimastats logo"
+    mark-dark:
+      path: logos/pimastats-mark-dark.svg
+      alt: "pimastats logo"
+    lockup:
+      path: logos/pimastats-lockup.svg
+      alt: "pimastats"
+    lockup-dark:
+      path: logos/pimastats-lockup-dark.svg
+      alt: "pimastats"
+    hex:
+      path: logos/pimastats-hex.svg
+      alt: "pimastats hex sticker"
+    icon:
+      path: logos/pimastats-icon.svg
+      alt: "pimastats logo"
+  # small: navbar + favicon (full-colour mark on a white tile, readable on the
+  #        red navbar and in browser tabs); medium: sidebar (e.g. the book)
+  small: icon
+  medium:
+    light: lockup
+    dark: lockup-dark
+  large: hex
+
+typography:
+  fonts:
+    - family: Space Grotesk
+      source: google
+      weight: [400, 500, 700]
+    - family: Inter
+      source: google
+      weight: [400, 600]
+    - family: JetBrains Mono
+      source: google
+  base: Inter
+  headings:
+    family: Space Grotesk
+    weight: 700
+  monospace: JetBrains Mono
+  link:
+    color: primary
+
+defaults:
+  bootstrap:
+    rules: |
+      .navbar-logo { max-height: 36px; }
