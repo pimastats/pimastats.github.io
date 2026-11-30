@@ -1,10 +1,10 @@
 [
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "pima/index.html",
+    "href": "pima/index.html",
+    "title": "pima",
     "section": "",
-    "text": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset’s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum."
+    "text": "Work in progress!\n\n\n\nhttps://github.com/livioivil/pima"
   },
   {
     "objectID": "index.html",
@@ -12,5 +12,12 @@
     "title": "pimastats",
     "section": "",
     "text": "Website\nLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset’s Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.\n\nLorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry’s standard dummy."
+  },
+  {
+    "objectID": "people.html",
+    "href": "people.html",
+    "title": "People",
+    "section": "",
+    "text": "Filippo Gambarota\n  @filippogambarota\n  I am an Assistant Professor (RTDa) in Psychometrics at the  University of Padova. Part of the @psicostat research group.\n\n\n  \n  Giulia Calignano\n  @caligiu\n  Post-Doc in Cognitive Sciences -  Coordinator of Psicostat https://psicostat.dpss.psy.unipd.it\n\n\n  \n  livio finos\n  @livioivil\n  \n\n\n  \n  Massimiliano Pastore\n  @masspastore\n  \n\n\n  \n  Matteo Manente\n  @ManenteMatteo\n  PhD student @UniversityofPadova\n\n\n  \n  PaoloGirardi83\n  @Paolin83\n  Interested in applied statistics and data science. Statistics degree \n📊 #biosciences PhD🧬 Research Fellow at @DPSS\n @UniPadova👨🏻‍💻 and Flagwaver ;)"
   }
 ]

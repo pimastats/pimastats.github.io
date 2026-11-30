@@ -1,0 +1,68 @@
+---
+title: "People"
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+#| results: asis
+
+# Members of the pimastats GitHub organization, fetched at render time.
+# Memberships are private, so an authenticated token is needed:
+# GITHUB_PAT if set, otherwise the token of the gh CLI (`gh auth login`).
+
+token <- Sys.getenv("GITHUB_PAT")
+if (!nzchar(token)) {
+  token <- tryCatch(
+    suppressWarnings(system("gh auth token", intern = TRUE, ignore.stderr = TRUE)),
+    error = function(e) ""
+  )
+}
+if (length(token) == 0 || !nzchar(token[1])) token <- NULL
+
+# without a token (or if the API fails) do not stop the render
+users <- tryCatch({
+  if (is.null(token)) stop("no GitHub token")
+  members <- gh::gh("/orgs/pimastats/members", .token = token, .limit = Inf)
+  logins <- vapply(members, `[[`, "", "login")
+  lapply(logins, function(l) gh::gh("/users/{username}", username = l, .token = token))
+}, error = function(e) {
+  message("people.qmd: could not fetch pimastats members (", conditionMessage(e), ")")
+  list()
+})
+
+if (length(users) == 0) {
+  cat("See the members on [GitHub](https://github.com/orgs/pimastats/people).\n")
+  knitr::knit_exit()
+}
+
+# sort by display name (or login when the name is missing)
+display <- vapply(users, function(u) if (is.null(u$name)) u$login else u$name, "")
+users <- users[order(tolower(display))]
+
+esc <- function(x) {
+  if (is.null(x)) return("")
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
+}
+
+card <- function(u) {
+  name <- if (is.null(u$name)) u$login else u$name
+  sprintf(
+    '<div class="person">
+  <a href="%s" target="_blank"><img src="%s" alt="%s"></a>
+  <div class="person-name"><a href="%s" target="_blank">%s</a></div>
+  <div class="person-login">@%s</div>
+  %s
+</div>',
+    u$html_url, u$avatar_url, esc(name), u$html_url, esc(name), esc(u$login),
+    if (is.null(u$bio)) "" else sprintf('<div class="person-bio">%s</div>', esc(u$bio))
+  )
+}
+
+cat('```{=html}\n<div class="people-grid">\n')
+cat(vapply(users, card, ""), sep = "\n")
+cat('\n</div>\n```\n')
+```

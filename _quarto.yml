@@ -1,8 +1,6 @@
 project:
   type: website
   output-dir: docs
-  resources:
-    - assets/saturn.svg
 
 website:
   title: "pimastats"
@@ -10,10 +8,18 @@ website:
     left:
       - href: index.qmd
         text: home
-      - href: about.qmd
-        text: about
       - href: https://pimastats.github.io/book
-        text: book
+        text: book 📚
+        target: _blank
+      - href: pima/index.qmd #https://github.com/livioivil/pima
+        text: pima
+      - href: people.qmd
+        text: people
+    right:
+      - icon: github
+        href: https://github.com/pimastats
+        aria-label: GitHub
+        target: _blank
 
 format:
   html:
